@@ -1,0 +1,223 @@
+/*
+========================================================
+|               CÓDIGO CSS PARA ESTILIZAÇÃO            |
+========================================================
+*/
+:root {
+    --cor-principal: #007bff; /* Azul vibrante */
+    --cor-secundaria: #343a40; /* Cinza escuro */
+    --cor-fundo: #000000; /* Fundo claro */
+    --cor-card: #000000; /* Fundo do card */
+    --cor-texto: #ffffff; /* Texto escuro */
+    --cor-sucesso: #28a745; /* Verde para sucesso */
+    --cor-alerta: #ffc107; /* Amarelo para alerta */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+.site {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: var(--cor-secundaria);
+    color: rgb(0, 0, 0);
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    background-color: var(--cor-principal);
+    color: rgb(0, 0, 0);
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 0.5rem 0.8rem;
+    border-radius: 5px;
+    margin-right: 1rem;
+}
+
+h1 {
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+main {
+    flex: 1;
+    padding: 2rem;
+    display: flex;
+    gap: 2rem; /* Espaço entre o catálogo e o carrinho */
+}
+
+.catalog {
+    flex: 3; /* O catálogo ocupa mais espaço */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    background-color: var(--cor-card);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-align: center;
+    padding-bottom: 1rem;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+}
+
+.product-info {
+    padding: 1rem;
+}
+
+.product-info h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--cor-principal);
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--cor-secundaria);
+    margin-bottom: 1rem;
+}
+
+.btn-add, .btn-checkout {
+    background-color: var(--cor-sucesso);
+    color: rgb(0, 0, 0);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.btn-add:hover {
+    background-color: #550606;
+}
+
+.btn-checkout {
+    width: 100%; 
+    margin-top: 1rem; 
+    background-color: var(--cor-principal);
+}
+
+.btn-checkout:hover {
+    background-color: #4f028d;
+}
+
+/* Estilização do Carrinho */
+.cart-sidebar {
+    flex: 1; /* O carrinho ocupa 1/4 do espaço na direita */
+    max-width: 300px;
+    background-color: var(--cor-card);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    height: fit-content;
+    position: sticky;
+    top: 2rem; /* Mantém o carrinho visível ao rolar */
+}
+
+.cart-sidebar h2 {
+    border-bottom: 2px solid var(--cor-principal);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    color: var(--cor-principal);
+}
+
+#cart-items {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1.5rem;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed #eee;
+}
+
+.cart-item-name {
+    flex-grow: 1;
+}
+
+.cart-item-remove {
+    background: none;
+    border: none;
+    color: red;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 1rem;
+}
+
+.cart-total {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Footer */
+footer {
+    background-color: var(--cor-secundaria);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    margin-top: auto; /* Garante que o footer fique na parte inferior */
+}
+
+/* Responsividade básica */
+@media (max-width: 900px) {
+    main {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    .cart-sidebar {
+        max-width: 100%;
+        position: static;
+        margin-bottom: 2rem;
+    }
+}
